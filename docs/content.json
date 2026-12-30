@@ -133,8 +133,94 @@
       "img": ""
     }
   ],
-  "news": [],
-  "tenders": [],
+  "news": [
+    {
+      "title": "2026安防行业进入结构优化期 数智融合开启新增长曲线",
+      "url": "https://m.10jqka.com.cn/20261224/c683232008.shtml",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "2026年末安防行业观察：越过规模驱动拐点 竞争转向交付质量与场景深耕",
+      "url": "https://m.10jqka.com.cn/20261222/c683137593.shtml",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "无锡电信织密智造园区“AI安防网” 安防响应提速60%以上",
+      "url": "https://www.cnii.com.cn/rmydb/202612/t20261230_777214.html",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "天翼视联发布视觉智安实验室创新成果 聚焦视频安全与火情预警",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/10/content_627752.html",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "释放“AI+视联”新动能 天翼视联多项创新成果亮相2026数智科技生态大会",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625123.html",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "2026上海国际智能安防展览会聚焦AIoT与视频监控应用",
+      "url": "https://www.rdhyw.com/com/hhh2022/exhibit/itemid-482.html",
+      "date": "2026-12-09"
+    }
+  ],
+  "tenders": [
+    {
+      "title": "2026年中国联通邵阳市分公司某单位粪污处理视频监控体系建设服务项目公告",
+      "url": "https://hunan.jianyu360.cn/jybx/20261219_261218116830689.html",
+      "region": "湖南 邵阳市",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "富丽城A区监控系统更换工程竞争性磋商邀请公告",
+      "url": "https://www.xinning.gov.cn/xinning/tzgg/202612/5c4138e54c194756ae65d0cdaae4ee0e.shtml",
+      "region": "邵阳 新宁县",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "邵阳市消防救援支队智能接处警系统119视频呼叫及定位系统建设项目（第二次）",
+      "url": "http://www.sysggzy.com/001/001006/001006003/20261217/00888bfb-752d-4541-8fb9-74bef8211602.html",
+      "region": "湖南 邵阳市",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "新化县人民法院安防设施设备采购项目竞争性磋商邀请公告",
+      "url": "https://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261212_27869228.htm",
+      "region": "湖南 新化县",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "中国铁塔株洲市分公司2026-2028年某广场智能化项目公开询比公告",
+      "url": "https://ebid.chinatowercom.cn/zgtt/gggs/003001/20261211/991c53cf-8ee5-4ebb-b435-0bd682f3d340.html",
+      "region": "湖南 株洲市",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "湖南省益阳航道事务中心航标工作船机务监测和视频监控系统工程磋商公告",
+      "url": "https://jtt.hunan.gov.cn/jtt/hnsy/sygg/202612/t20261210_34123380.html",
+      "region": "湖南 益阳市",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "国家税务总局醴陵市税务局2026年安全保卫系统升级改造设备采购项目采购公告",
+      "url": "https://hunan.chinatax.gov.cn/zz/county/20190719070286/show/20261201816774",
+      "region": "湖南 醴陵市",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "湖南银行邵阳分行新宁县支行搬迁改造安防工程（第二次）招标公告",
+      "url": "https://www.hunan-bank.com/96599/2026-11/20/article_2026112010365971044.shtml",
+      "region": "邵阳 新宁县",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "邵阳工业职业技术学院校园安全门禁设备采购项目公开招标公告",
+      "url": "https://www.sysggzy.com/001/001006/001006003/20260929/7bd958c3-20b3-4fd7-a37a-69dbc7f0fcb5.html",
+      "region": "湖南 邵阳市",
+      "date": "2026-09-29"
+    }
+  ],
   "brands": [
     {
       "ico": "海康",
