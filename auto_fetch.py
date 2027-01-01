@@ -146,8 +146,15 @@ def fetch_rss(url, kind):
                     date = m.group(3) + "-" + m.group(2) + "-" + m.group(1)
         if not title or not link.startswith("http"):
             continue
-        kws = TENDER_KW if kind == "tender" else NEWS_KW
-        if not any(k in title for k in kws):
+        if kind == "tender":
+            if any(w in title for w in ["中标公告", "成交公告", "结果公告", "废标公告"]):
+                continue
+            is_bid = any(w in title for w in ["招标", "磋商", "询价", "采购公告", "比选", "竞谈"])
+            is_local = any(r in title for r in REGION_KW)
+            is_our = any(k in title for k in TENDER_KW)
+            if not (is_our or (is_bid and is_local)):
+                continue
+        elif not any(k in title for k in NEWS_KW):
             continue
         row = {"title": title[:120], "url": link, "date": date or TODAY,
                "source": src or source_of(link)}
@@ -264,7 +271,7 @@ def main():
 
     # 招标源（优先邵阳、湖南；Google/Bing News RSS 覆盖政府采购网与公共资源交易中心）
     tenders_new = []
-    for q in ["邵阳 监控 门禁 弱电 招标公告", "湖南 安防 视频监控 竞争性磋商 公告"]:
+    for q in ["邵阳 招标公告", "邵阳 监控 采购", "湖南 安防 招标公告", "湖南 弱电 智能化 招标"]:
         qq = requests.utils.quote(q)
         tenders_new += fetch_rss("https://news.google.com/rss/search?q=" + qq +
                                  "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "tender")
