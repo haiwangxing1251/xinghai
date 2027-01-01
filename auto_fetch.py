@@ -134,7 +134,11 @@ def fetch_rss(url, kind):
         link = (it.findtext("link") or "").strip()
         pub = (it.findtext("pubDate") or "").strip()
         src_el = it.find("source")
-        src = clean(src_el.text) if src_el is not None else ""
+        host = (urlparse(link).hostname or "").lower()
+        mapped = next((name for dom, name in SOURCE_MAP.items()
+                       if host == dom or host.endswith("." + dom)), "")
+        raw_src = clean(src_el.text) if src_el is not None else ""
+        src = mapped or (raw_src if raw_src not in ("", "bing.com", "news.google.com") else "公开渠道")
         date = ""
         if pub:
             try:
@@ -146,13 +150,16 @@ def fetch_rss(url, kind):
                     date = m.group(3) + "-" + m.group(2) + "-" + m.group(1)
         if not title or not link.startswith("http"):
             continue
+        cutoff = (datetime.now(CST) - timedelta(days=90)).strftime("%Y-%m-%d")
+        if date and date < cutoff:  # 丢弃超过90天的陈旧条目
+            continue
         if kind == "tender":
-            if any(w in title for w in ["中标公告", "成交公告", "结果公告", "废标公告"]):
+            if any(w in title for w in ["中标", "成交", "结果公告", "废标", "博览会", "展会"]):
                 continue
-            is_bid = any(w in title for w in ["招标", "磋商", "询价", "采购公告", "比选", "竞谈"])
+            is_bid = any(w in title for w in ["招标", "磋商", "询价", "采购公告", "比选", "竞谈", "竞争性"])
             is_local = any(r in title for r in REGION_KW)
             is_our = any(k in title for k in TENDER_KW)
-            if not (is_our or (is_bid and is_local)):
+            if not (is_bid and is_local and is_our):  # 必须是湖南/邵阳近期的弱电安防招标
                 continue
         elif not any(k in title for k in NEWS_KW):
             continue
