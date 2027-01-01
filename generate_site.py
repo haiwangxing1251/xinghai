@@ -44,26 +44,35 @@ def render_news_section(items):
 """
     cards = []
     for it in items[:8]:
+        src = '<span class="src-tag">[' + it["source"] + "]</span>" if it.get("source") else ""
         cards.append(
             '<a class="news-item" href="' + it.get("url", "#") + '" target="_blank" rel="noopener">'
-            '<span class="news-title">' + it.get("title", "") + "</span>"
+            '<span class="news-title">' + it.get("title", "") + src + "</span>"
             '<span class="news-date">' + it.get("date", "") + "</span></a>"
         )
     return "\n".join(cards)
 
 
 def render_tender_section(items):
-    """招标商机区块。无数据时显示占位。"""
+    """招标商机区块。未截止在前，已截止保留并标注；无数据时显示占位。"""
     if not items:
         return """
 <div class="empty-hint">招标商机板块即将上线，届时自动同步公开招标公告</div>
 """
+    today = datetime.now(CST).strftime("%Y-%m-%d")
+    def expired(it):
+        return it.get("expired") is True or bool(it.get("deadline") and str(it["deadline"])[:10] < today)
+    ordered = sorted(items, key=lambda x: 1 if expired(x) else 0)
     rows = []
-    for it in items[:10]:
+    for it in ordered[:10]:
+        src = '<span class="src-tag">[' + it["source"] + "]</span>" if it.get("source") else ""
+        badge = '<span class="badge-expired">已截止</span>' if expired(it) else ""
+        cls = "tender-item is-expired" if expired(it) else "tender-item"
+        meta = (it.get("region", "") + " · " if it.get("region") else "") + it.get("date", "") + badge
         rows.append(
-            '<a class="tender-item" href="' + it.get("url", "#") + '" target="_blank" rel="noopener">'
-            '<span class="tender-title">' + it.get("title", "") + "</span>"
-            '<span class="tender-meta">' + it.get("region", "") + " · " + it.get("date", "") + "</span></a>"
+            '<a class="' + cls + '" href="' + it.get("url", "#") + '" target="_blank" rel="noopener">'
+            '<span class="tender-title">' + it.get("title", "") + src + "</span>"
+            '<span class="tender-meta">' + meta + "</span></a>"
         )
     return "\n".join(rows)
 

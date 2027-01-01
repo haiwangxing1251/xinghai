@@ -106,6 +106,9 @@ a.case-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(15,42,1
 .news-item,.tender-item{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9em;color:#cfd9ec}
 .news-item:hover,.tender-item:hover{color:#fff}
 .news-item .news-date,.tender-item .tender-meta{color:#8296bd;white-space:nowrap;font-size:.85em}
+.src-tag{color:#8fb4ff;font-size:.76em;font-weight:400;margin-left:4px;white-space:nowrap}
+.badge-expired{display:inline-block;background:rgba(255,255,255,.12);color:#a8b6d0;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:0 5px;font-size:.74em;margin-left:5px;white-space:nowrap}
+.tender-item.is-expired{opacity:.66}
 .empty-hint{color:#8fa2c6;font-size:.9em;text-align:center;padding:26px 0;border:1px dashed rgba(255,255,255,.18);border-radius:10px}
 
 /* ===== 联系 ===== */
@@ -430,16 +433,26 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
       if (Array.isArray(c.news)) {
         document.getElementById('news-list').innerHTML = c.news.length ? c.news.slice(0,8).map(function(n){
           return '<a class="news-item" href="' + esc(n.url||'#') + '" target="_blank" rel="noopener">' +
-                 '<span class="news-title">' + esc(n.title) + '</span>' +
+                 '<span class="news-title">' + esc(n.title) + (n.source ? '<span class="src-tag">[' + esc(n.source) + ']</span>' : '') + '</span>' +
                  '<span class="news-date">' + esc(n.date||'') + '</span></a>';
         }).join('') : '<div class="empty-hint">行业资讯板块即将上线</div>';
       }
-      // 招标商机
+      // 招标商机：未截止在前，已截止的保留但标注「已截止」并置后
       if (Array.isArray(c.tenders)) {
-        document.getElementById('tender-list').innerHTML = c.tenders.length ? c.tenders.slice(0,10).map(function(t){
-          return '<a class="tender-item" href="' + esc(t.url||'#') + '" target="_blank" rel="noopener">' +
-                 '<span class="tender-title">' + esc(t.title) + '</span>' +
-                 '<span class="tender-meta">' + esc(t.region||'') + ' · ' + esc(t.date||'') + '</span></a>';
+        var nowD = new Date();
+        var today = nowD.getFullYear() + '-' + ('0'+(nowD.getMonth()+1)).slice(-2) + '-' + ('0'+nowD.getDate()).slice(-2);
+        function isExpired(t){
+          if (t.expired === true) return true;
+          if (!t.deadline) return false;
+          return String(t.deadline).slice(0,10) < today;
+        }
+        var ts = c.tenders.slice().sort(function(a,b){ return (isExpired(a)?1:0) - (isExpired(b)?1:0); });
+        document.getElementById('tender-list').innerHTML = ts.length ? ts.slice(0,10).map(function(t){
+          var ex = isExpired(t);
+          return '<a class="tender-item' + (ex ? ' is-expired' : '') + '" href="' + esc(t.url||'#') + '" target="_blank" rel="noopener">' +
+                 '<span class="tender-title">' + esc(t.title) + (t.source ? '<span class="src-tag">[' + esc(t.source) + ']</span>' : '') + '</span>' +
+                 '<span class="tender-meta">' + esc(t.region||'') + (t.region ? ' · ' : '') + esc(t.date||'') +
+                 (ex ? '<span class="badge-expired">已截止</span>' : '') + '</span></a>';
         }).join('') : '<div class="empty-hint">招标商机板块即将上线</div>';
       }
       // 联系方式

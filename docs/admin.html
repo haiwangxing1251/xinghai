@@ -151,8 +151,8 @@ var SCHEMAS = [
   {key:"brands", label:"合作品牌", fields:[["ico","标记文字(如：海康，2-3 字)",0],["name","品牌名称",0],["desc","说明(如：视频监控 · 长期合作)",0]]},
   {key:"promises", label:"服务承诺", fields:[["ico","图标(emoji)",0],["title","承诺标题",0],["desc","承诺说明",1]]},
   {key:"certs", label:"资质荣誉（板块已隐藏，数据保留备用）", imgUpload:true, fields:[["ico","图标(emoji，无图片时显示)",0],["name","证书名称",0],["img","图片路径(上传后自动填写，无需手填)",0]]},
-  {key:"news", label:"行业资讯", fields:[["title","标题",0],["url","链接",0],["date","日期",0]]},
-  {key:"tenders", label:"招标商机", fields:[["title","标题",0],["url","链接",0],["region","地区",0],["date","日期",0]]}
+  {key:"news", label:"行业资讯", fields:[["title","标题",0],["url","链接",0],["date","日期",0],["source","来源(如 科技日报)",0]]},
+  {key:"tenders", label:"招标商机", fields:[["title","标题",0],["url","链接",0],["region","地区",0],["date","发布日期",0],["source","来源(如 中国政府采购网)",0],["deadline","投标截止日期(YYYY-MM-DD，过期自动标注已截止)",0]]}
 ];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];})}
