@@ -1,0 +1,49 @@
+# 星海科技官网 — 行业动态每日自动更新
+# 每天北京时间 08:00（UTC 00:00）抓取公开资讯与招标，只存标题+日期+来源+原文链接
+name: 行业动态每日自动更新
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "xinghai-industry"
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install requests -q
+
+      - name: 抓取行业资讯与招标商机
+        run: python auto_fetch.py
+
+      - name: 重新生成首页（更新内联快照）
+        run: python generate_site.py
+
+      - name: 提交并推送更新
+        run: |
+          git config user.name "xinghai-bot"
+          git config user.email "xinghai-bot@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "无数据变化，跳过提交"
+          else
+            git add docs/content.json docs/index.html data/news.json data/tenders.json
+            git diff --cached --quiet && exit 0
+            git commit -m "自动更新行业动态 $(date -u +%Y-%m-%d)"
+            git push
+          fi
